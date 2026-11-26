@@ -25,6 +25,7 @@ Die aktive Webseite besteht vor allem aus:
 - `img/` - aktive Bilder und Logos
 - `fonts/` - aktive Schriften
 - `formmail.php` - bestehender Formular-Endpunkt
+- `formtoken.php` - Ausgabe des sitzungsgebundenen Formular-Tokens
 - `calendar/` - bestehender Belegungskalender
 - `_archive/legacy-template/` - archivierte Altlasten der urspruenglichen Vorlage
 - `_archive/.htaccess` - verhindert direkten Zugriff auf das Archiv, soweit der Server `.htaccess` auswertet
@@ -68,6 +69,8 @@ Nach `671bada` wurden weitere Layout-, Navigations- und Formular-Korrekturen an 
 - Die weissen Vor-/Zurueck-Pfeile der Galerien wurden zentral ueber `.carousel-btn` vergroessert.
 - Galerie- und Modalbilder wurden auf eine zentrierte Maximalbreite von 800px begrenzt; das mobile Hochformat der Galerien wurde entfernt, damit Bilder konsistenter dargestellt werden.
 - Das Anfrageformular wurde optisch wieder naeher an die Vorlage gebracht: ruhige graue Formularschrift, Iconposition rechts im Eingabefeld und die benoetigte Icomoon-Schrift liegt aktiv unter `fonts/icomoon/`.
+- Das Anfrageformular verwendet einen einmaligen, sitzungsgebundenen Token aus `formtoken.php`. `formmail.php` akzeptiert nur POST-Anfragen und prueft Token, Mindest-/Maximalzeit, Honeypot-Felder, Pflichtfelder, E-Mail-Format und Eingabelaengen. Zusaetzlich werden bekannte Spam-Muster abgewiesen.
+- Der Formularschutz benoetigt HTTPS und funktionierende PHP-Sessions. Die Token-Ausgabe, das Formular in `index.html` und der Submit-Ablauf in `js/main.js` muessen gemeinsam deployt werden. Der Schutz enthaelt keine IP-basierte Ratenbegrenzung und ist keine vollstaendige Abwehr gegen automatisierte Bots.
 - Ueberschriften wurden dort, wo es fuer die Dokumentstruktur sinnvoll war, von rein optischen `h2`-Elementen auf Klassen wie `.section-title` und `.apartment-title` umgestellt.
 - Das strukturierte `LodgingBusiness`-Markup wurde erweitert: Beschreibung, Bilder, Logo, Adresse mit Region, Geo-Koordinaten, Preisrahmen, Ausstattungsmerkmale sowie `hasMap`/`sameAs` zum Google-Business-/Maps-Profil.
 - Im Kontaktbereich ist das Google-Profil sichtbar verlinkt. Zusaetzlich wurde ein Google-Bewertungslink im Kontaktbereich und im Erfolgsdialog der Anfrage eingebaut, ohne kuenstliche Bewertungs-/Sterne-Markups zu setzen.
@@ -79,6 +82,8 @@ Betroffene aktive Dateien:
 - `index.html`
 - `css/main.css`
 - `js/main.js`
+- `formmail.php`
+- `formtoken.php`
 - `links.html`
 - `README.md`
 - sechs neue WebP-Varianten der drei Titelbilder in `img/`
@@ -104,6 +109,7 @@ Bereits geprueft:
   - `img/volkach-rathausplatz.webp`
   - `img/logo.png`
 - JS-Syntax wurde mit `node --check js/main.js` geprueft.
+- Ein Live-Formulartest wurde vom Server mit HTTP 200 und `success` angenommen. Die tatsaechliche Zustellung im Posteingang wurde nicht unabhaengig verifiziert.
 - Ein frueherer lokaler Lighthouse-Test gegen `http://127.0.0.1:4173/index.html` wurde vor der aktuellen Bildoptimierung mit Chrome Headless ausgefuehrt:
   - Mobile Performance: 62
   - Desktop Performance: 81
@@ -112,7 +118,7 @@ Bereits geprueft:
 
 Nicht vollstaendig geprueft:
 
-- PHP-Livefunktion, weil in der lokalen Umgebung kein PHP verfuegbar war.
+- PHP-Syntaxpruefung lokal, weil in der Umgebung kein PHP-CLI verfuegbar war.
 - Echte Browserdarstellung nach den letzten Layout- und Bildaenderungen muss noch visuell geprueft werden. Ein neuer Lighthouse-Lauf liegt noch nicht vor.
 
 ## Weiterarbeit in einem neuen Chat

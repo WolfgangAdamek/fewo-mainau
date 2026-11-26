@@ -346,83 +346,104 @@
     <section class="section">
       <div class="wrap">
         <form class="booking-form" action="formmail.php" method="post" name="Anfrage" id="form1">
-          <div class="form-grid">
-            <label>Wahl der Wohnung
-              <span class="form-field">
-                <i class="icon icon-home22" aria-hidden="true"></i>
-                <select name="Wohnung:">
-                  <option value="Wohnungsauswahl"></option>
-                  <option value="Apartment Nr13">Ferienapartment Maingasse N&deg; 13</option>
-                  <option value="Fewo Nr5">Ferienwohnung Maingasse N&deg; 5</option>
-                </select>
-              </span>
-            </label>
-            <div class="date-range-field">
-              <label for="datepicker">Buchungszeitraum</label>
-              <span class="form-field">
-                <i class="icon icon-calendar" aria-hidden="true"></i>
-                <input type="text" name="Buchungszeitraum:" id="datepicker" placeholder="Verfügbarkeit im Belegungskalender prüfen" autocomplete="off" readonly>
-              </span>
-            </div>
-            <label>Anzahl der Personen
-              <span class="form-field">
-                <i class="icon icon-add-user" aria-hidden="true"></i>
-                <select name="Personenzahl:">
-                  <option value="Personenzahl"></option>
-                  <option value="1 Pers.">1 Person</option>
-                  <option value="2 Pers.">2 Personen</option>
-                  <option value="3 Pers.">3 Personen</option>
-                </select>
-              </span>
-            </label>
-            <label><span class="label-caption">Name <small><sup class="required-mark">*</sup>(Pflichtangabe)</small></span>
-              <span class="form-field">
-                <i class="icon icon-user2" aria-hidden="true"></i>
-                <input type="text" name="Name:" placeholder="Name" required>
-              </span>
-            </label>
-            <label><span class="label-caption">Email <small><sup class="required-mark">*</sup>(Pflichtangabe)</small></span>
-              <span class="form-field">
-                <i class="icon icon-mail" aria-hidden="true"></i>
-                <input type="email" name="Email:" placeholder="Email Adresse" required>
-              </span>
-            </label>
-            <label>Telefon
-              <span class="form-field">
-                <i class="icon icon-phone" aria-hidden="true"></i>
-                <input type="text" name="Telefon:" placeholder="Telefonnummer">
-              </span>
-            </label>
-            <label>Straße
-              <span class="form-field">
-                <i class="icon icon-address" aria-hidden="true"></i>
-                <input type="text" name="Strasse:" placeholder="Straße">
-              </span>
-            </label>
-            <label>PLZ / Wohnort
-              <span class="form-field">
-                <i class="icon icon-location2" aria-hidden="true"></i>
-                <input type="text" name="PLZ/Wohnort:" placeholder="PLZ / Wohnort">
-              </span>
-            </label>
-            <label>Ihre Mitteilung
-              <span class="form-field form-field-textarea">
-                <i class="icon icon-edit" aria-hidden="true"></i>
-                <textarea name="Nachricht:" rows="1" placeholder="fragen Sie uns"></textarea>
-              </span>
-            </label>
-            <label class="honeypot">Mobile
-              <input name="Mobile:" type="text" tabindex="-1" autocomplete="off">
-            </label>
-          </div>
-          <div class="form-footer">
-            <label class="consent">
-              <input id="zustimmung" name="Zustimmung Datenschutz:" value="ja" type="checkbox" required>
-              <span>Ich bin damit einverstanden, dass meine Daten zur Bearbeitung meines Anliegens verwendet werden. Weitere Informationen und Widerrufshinweise finden Sie in der <button type="button" class="link-button" data-open-modal="legal-modal">Datenschutzerklärung & Impressum</button>.</span>
-            </label>
-            <button class="primary-btn" type="submit">Senden</button>
-          </div>
-        </form>
+  <div class="form-grid">
+
+    <label>Wahl der Wohnung
+      <span class="form-field">
+        <i class="icon icon-home22" aria-hidden="true"></i>
+        <select name="Wohnung:">
+          <option value="Wohnungsauswahl"></option>
+          <option value="Apartment Nr13">Ferienapartment Maingasse N&deg; 13</option>
+          <option value="Fewo Nr5">Ferienwohnung Maingasse N&deg; 5</option>
+        </select>
+      </span>
+    </label>
+
+    <div class="date-range-field">
+      <label for="datepicker">Buchungszeitraum</label>
+      <span class="form-field">
+        <i class="icon icon-calendar" aria-hidden="true"></i>
+        <input type="text" name="Buchungszeitraum:" id="datepicker" placeholder="Verfügbarkeit im Belegungskalender prüfen" autocomplete="off" maxlength="200" readonly>
+      </span>
+    </div>
+
+    <label>Anzahl der Personen
+      <span class="form-field">
+        <i class="icon icon-add-user" aria-hidden="true"></i>
+        <select name="Personenzahl:">
+          <option value="Personenzahl"></option>
+          <option value="1 Pers.">1 Person</option>
+          <option value="2 Pers.">2 Personen</option>
+          <option value="3 Pers.">3 Personen</option>
+        </select>
+      </span>
+    </label>
+
+    <label>
+      <span class="label-caption">Name <small><sup class="required-mark">*</sup>(Pflichtangabe)</small></span>
+      <span class="form-field">
+        <i class="icon icon-user2" aria-hidden="true"></i>
+        <input type="text" name="Name:" placeholder="Name" maxlength="200" required>
+      </span>
+    </label>
+
+    <label>
+      <span class="label-caption">Email <small><sup class="required-mark">*</sup>(Pflichtangabe)</small></span>
+      <span class="form-field">
+        <i class="icon icon-mail" aria-hidden="true"></i>
+        <input type="email" name="Email:" placeholder="Email Adresse" maxlength="254" required>
+      </span>
+    </label>
+
+    <label>Telefon
+      <span class="form-field">
+        <i class="icon icon-phone" aria-hidden="true"></i>
+        <input type="text" name="Telefon:" placeholder="Telefonnummer" maxlength="100">
+      </span>
+    </label>
+
+    <label>Straße
+      <span class="form-field">
+        <i class="icon icon-address" aria-hidden="true"></i>
+        <input type="text" name="Strasse:" placeholder="Straße" maxlength="200">
+      </span>
+    </label>
+
+    <label>PLZ / Wohnort
+      <span class="form-field">
+        <i class="icon icon-location2" aria-hidden="true"></i>
+        <input type="text" name="PLZ/Wohnort:" placeholder="PLZ / Wohnort" maxlength="200">
+      </span>
+    </label>
+
+    <label>Ihre Mitteilung
+      <span class="form-field form-field-textarea">
+        <i class="icon icon-edit" aria-hidden="true"></i>
+        <textarea name="Nachricht:" rows="1" placeholder="fragen Sie uns" maxlength="10000"></textarea>
+      </span>
+    </label>
+
+    <!-- Honeypot: unsichtbare Felder zur Spamabwehr -->
+    <div class="honeypot" aria-hidden="true">
+      <label>Mobile
+        <input name="Mobile:" type="text" tabindex="-1" autocomplete="off">
+      </label>
+      <label>Fax
+        <input name="Fax:" type="text" tabindex="-1" autocomplete="off">
+      </label>
+    </div>
+
+  </div>
+
+  <div class="form-footer">
+    <label class="consent">
+      <input id="zustimmung" name="Zustimmung_Datenschutz:" value="ja" type="checkbox" required>
+      <span>Ich bin damit einverstanden, dass meine Daten zur Bearbeitung meines Anliegens verwendet werden. Weitere Informationen und Widerrufshinweise finden Sie in der <button type="button" class="link-button" data-open-modal="legal-modal">Datenschutzerklärung &amp; Impressum</button>.</span>
+    </label>
+
+    <button class="primary-btn" type="submit">Senden</button>
+  </div>
+</form>
       </div>
     </section>
 
@@ -615,6 +636,6 @@
     <figure class="slide"><img data-src="img/erwartung/briefkasten.jpg" alt="Erinnerung" loading="lazy" decoding="async"><figcaption>Was bleibt</figcaption></figure>
   </template>
 
-  <script src="js/main.js?v=6dc098a2146d" defer></script>
+  <script src="js/main.js?v=3cadbb173de6" defer></script>
 </body>
 </html>

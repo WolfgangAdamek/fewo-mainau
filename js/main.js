@@ -375,27 +375,101 @@
   }
 
   const form = document.querySelector('.booking-form');
-  form?.addEventListener('submit', async (event) => {
+
+if (form) {
+
+  let tokenReady = false;
+  let sending = false;
+
+  const submitButton = form.querySelector('[type="submit"]');
+
+  const loadFormToken = async () => {
+    tokenReady = false;
+
+    try {
+      const response = await fetch('formtoken.php', {
+        cache: 'no-store',
+        credentials: 'same-origin'
+      });
+
+      if (!response.ok) {
+        throw new Error('Token konnte nicht geladen werden');
+      }
+
+      const data = await response.json();
+
+      if (!data.token) {
+        throw new Error('Token fehlt');
+      }
+
+      form.dataset.token = data.token;
+      tokenReady = true;
+
+    } catch (error) {
+      console.error('Formular-Sicherheit:', error);
+    }
+  };
+
+  loadFormToken();
+
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
 
-    const data = new FormData(form);
+    if (sending) return;
+
+    sending = true;
+    submitButton.disabled = true;
+
     try {
+
+      if (!tokenReady) {
+        await loadFormToken();
+
+        if (!tokenReady) {
+          throw new Error('Sicherheitsschlüssel fehlt');
+        }
+
+        await new Promise(resolve => setTimeout(resolve, 2100));
+      }
+
+      const data = new FormData(form);
+
+      data.set('form_token', form.dataset.token);
+
       const response = await fetch(form.action, {
         method: 'POST',
         body: data,
+        credentials: 'same-origin',
         headers: { 'X-Requested-With': 'fetch' }
       });
-      const text = await response.text();
-      if (text.includes('success')) {
+
+      const text = (await response.text()).trim();
+
+      if (response.ok && text === 'success') {
+
         openModal('success-modal');
         form.reset();
+
       } else {
-        alert('Die Nachricht konnte nicht versendet werden. Bitte senden Sie uns direkt eine Email an kontakt@fewo-mainau.de.');
+
+        throw new Error('Versand fehlgeschlagen');
+
       }
+
     } catch (error) {
-      alert('Die Nachricht konnte nicht versendet werden. Bitte senden Sie uns direkt eine Email an kontakt@fewo-mainau.de.');
+
+      alert('Die Nachricht konnte nicht versendet werden. Bitte versuchen Sie es erneut oder senden Sie uns direkt eine Email an kontakt@fewo-mainau.de.');
+
+    } finally {
+
+      await loadFormToken();
+
+      sending = false;
+      submitButton.disabled = false;
+
     }
   });
+}
 
   const cookiePolicy = document.querySelector('[data-cookie-policy]');
   if (document.cookie.includes('hidecookiepolicy=1')) {
